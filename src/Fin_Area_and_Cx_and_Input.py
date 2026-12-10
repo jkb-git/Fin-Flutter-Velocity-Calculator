@@ -1,4 +1,4 @@
-# © 2024 John K. Bennett; BSD 2-Clause License
+# © 2024-2026 John K. Bennett; BSD 2-Clause License
 # (details at https://github.com/jkb-git/Fin-Flutter-Velocity-Calculator/blob/main/LICENSE)
 import numpy as np
 import matplotlib.pyplot as plt
@@ -23,10 +23,11 @@ else:  # no input file exists; initialize input variables from the values below
     # Input provided below must match selection above
     # Rocket and Launch Site Specs
     MaxV = 1500         # maximum predicted rocket velocity
-    AMaxV = 14000       # predicted altitude at predicted maximum rocket velocity (AGL)
+    AMaxV = 2200        # predicted altitude at predicted maximum rocket velocity (AGL)
     LSA = 4500          # launch site altitude (ASL)
-    TLS = 65            # Temp (Fahrenheit or Centigrade, depending upon selected units)
-    DEF = "DST"         # Use Default Sea-Level Temp ("DST") or Launch Site Temp ("LST")
+    TLS = 65            # Launch site temp (Fahrenheit or Centigrade, per selected units)
+    PLS = 30*0.491154   # Launch site pressure (psi or KPa); 30 inHg converted to psi
+    DEF = "DST"         # Use Default Sea-Level T&P ("DST") or Launch Site T&P ("LST")
     #Fin Specs
     Thickness = 0.1875  # Fin Thickness
     TC = 2.5             # if TC == -1, calculate TC (or a Pseudo TC)
@@ -116,15 +117,19 @@ else: # set constants and suffices to SI Units
     GEsuf = "KPa"
     areasuf = "sq cm"
 DN = (24 * Fin_Eps * 1.4 * p0) / math.pi	# compute "denominator constant"
-if(DEF=="DST"):	# Use Default Sea-Level Temp ("DST") as base
-    Temp = (DST_Base_Temp - (Temp_Dec_Per_Unit * (LSA + AMaxV)))
-else:	# Use Launch Site Temp ("LST") as base
-    Temp = (TLS-(Temp_Dec_Per_Unit * (AMaxV)))
+if(DEF=="DST"):	# Use Default Sea-Level Temp and Pressure ("DST") as base
+    Temp = (DST_Base_Temp - (Temp_Dec_Per_Unit * (LSA + AMaxV)))	# altitude is ASL
+    Base_P = p0             # base pressure is default sea-level pressure
+    Base_T = T0             # base temp is default sea-level temp (absolute)
+else:	# Use Launch Site Temp and Pressure ("LST") as base
+    Temp = (TLS-(Temp_Dec_Per_Unit * (AMaxV)))	# altitude is AGL
+    Base_P = PLS            # base pressure is launch site surface pressure
+    Base_T = TLS + Low_Temp # base temp is launch site surface temp (absolute)
 Spd_of_Sound = SoS_Mult * math.sqrt(Low_Temp + Temp) # Compute speed of sound
-airP = p0 * pow(((Temp  + Low_Temp)/T0),5.256)		 # Compute air pressure
+airP = Base_P * pow(((Temp + Low_Temp)/Base_T),5.256) # Compute air pressure at AMaxV
 Term1 = (DN * pow(AspectRatio, 3)) / (pow(ThicknessRatio, 3) * (AspectRatio + 2))
 Term2 = (Lambda + 1)/2
-Term3 = (airP / p0)
+Term3 = (airP / p0)	# always use sea-level p0 here (even for LST), since DN also uses p0
 if (T2T == "YES"):	# if tip to tip reinforcing present, double GE
 	GE = 2 * GE      
 Vf = Spd_of_Sound * math.sqrt(GE/(Term1 * Term2 * Term3))
@@ -139,6 +144,8 @@ print ("MaxV = ", "{:2.1f}".format(MaxV), velsuf)
 print ("AMaxV = ", "{:2.1f}".format(AMaxV), altsuf)
 print ("LSA = ", "{:2.1f}".format(LSA), altsuf)
 print ("TLS = ", "{:2.1f}".format(TLS), tempsuf)
+if (DEF == "LST"):	# PLS is only used when accounting for launch site conditions
+    print ("PLS = ", "{:2.3f}".format(PLS), GEsuf)
 print ("DEF = ", DEF)
 print ("****Fin Specs****")
 print ("RC = ", "{:2.3f}".format(RC), finsuf)

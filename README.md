@@ -16,3 +16,5 @@ incorrect setting of initial conditions when using the optional feature of
 offsetting temperature and pressure to account for local launch site conditions, and 
 incorrect altitude of maximum velocity in the worked example. These errors have
 been corrected in both the spreadsheet and the accompanying article.
+
+11/26 - Revised complex fin document, Python source, and examples to match the revised spreadsheet.

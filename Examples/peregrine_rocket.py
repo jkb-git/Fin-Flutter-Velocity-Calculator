@@ -3,8 +3,8 @@
 Units = "Imperial" # "Imperial" = inches,feet,psi,deg.F; "SI" = cm,meters,KPa,deg.C
 # Input provided below must match selection above
 # Rocket and Launch Site Specs
-MaxV = 464         # maximum predicted rocket velocity
-AMaxV = 2544       # predicted altitude at predicted maximum rocket velocity (AGL)
+MaxV = 619         # maximum predicted rocket velocity
+AMaxV = 1851       # predicted altitude at predicted maximum rocket velocity (AGL)
 LSA = 4500          # launch site altitude (ASL)
 TLS = 65            # Launch site temp (Fahrenheit or Centigrade, per selected units)
 PLS = 30*0.491154   # Launch site pressure (psi or KPa); 30 inHg converted to psi

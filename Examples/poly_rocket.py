@@ -4,10 +4,11 @@ Units = "Imperial" # "Imperial" = inches,feet,psi,deg.F; "SI" = cm,meters,KPa,de
 # Input provided below must match selection above
 # Rocket and Launch Site Specs
 MaxV = 1500         # maximum predicted rocket velocity
-AMaxV = 14000       # predicted altitude at predicted maximum rocket velocity (AGL)
+AMaxV = 2200        # predicted altitude at predicted maximum rocket velocity (AGL)
 LSA = 4500          # launch site altitude (ASL)
-TLS = 65            # Temp (Fahrenheit or Centigrade, depending upon selected units)
-DEF = "DST"         # Use Default Sea-Level Temp ("DST") or Launch Site Temp ("LST")
+TLS = 65            # Launch site temp (Fahrenheit or Centigrade, per selected units)
+PLS = 30*0.491154   # Launch site pressure (psi or KPa); 30 inHg converted to psi
+DEF = "DST"         # Use Default Sea-Level T&P ("DST") or Launch Site T&P ("LST")
 #Fin Specs
 Thickness = 0.1875  # Fin Thickness
 TC = 2.5             # if TC == -1, calculate TC (or a Pseudo TC)
